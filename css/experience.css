@@ -1,0 +1,188 @@
+/* ============================================================
+   EXPERIENCE — Customer journey + Admin flow
+   ============================================================ */
+
+.experience-section {
+  background: var(--white);
+  padding: 6rem 5vw;
+}
+
+.experience-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+/* ── Numbered steps ── */
+.exp-list { list-style: none; }
+
+.exp-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--light-border);
+  align-items: flex-start;
+  transition: background var(--fast);
+}
+
+.exp-item:first-child { padding-top: 0; }
+.exp-item:last-child  { border-bottom: none; }
+
+.exp-num {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-subtle);
+  border: 1px solid rgba(74,77,230,0.18);
+  min-width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.exp-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.exp-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── Admin flow panel ── */
+.flow-panel {
+  background: var(--dark);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  color: var(--white);
+  border: 1px solid var(--dark-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(74,77,230,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.flow-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 2rem;
+}
+
+.flow-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0;
+  align-items: flex-start;
+}
+
+.flow-step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.flow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.flow-dot.dim {
+  background: transparent;
+  border: 1.5px solid rgba(74,77,230,0.35);
+}
+
+.flow-line {
+  width: 1.5px;
+  flex: 1;
+  min-height: 28px;
+  background: linear-gradient(to bottom, var(--primary), rgba(74,77,230,0.1));
+  margin: 4px 0;
+}
+
+.flow-step-body {
+  padding-bottom: 1.5rem;
+}
+
+.flow-step-body strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.flow-step-body span {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.6;
+}
+
+/* Admin tags footer */
+.flow-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dark-border);
+}
+
+.flow-footer-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.flow-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.flow-tag {
+  background: var(--primary-subtle);
+  border: 1px solid rgba(74,77,230,0.22);
+  color: var(--primary-light);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 900px) {
+  .experience-layout { grid-template-columns: 1fr; }
+}

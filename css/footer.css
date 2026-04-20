@@ -1,0 +1,115 @@
+/* ============================================================
+   FOOTER — Dark navy footer
+   ============================================================ */
+
+.site-footer {
+  background: var(--dark);
+  padding: 3rem 5vw;
+  border-top: 1px solid var(--dark-border);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.footer-logo-icon {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.footer-logo em {
+  font-style: normal;
+  color: var(--primary-light);
+}
+
+/* Middle links */
+.footer-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  font-weight: 500;
+  transition: color var(--fast);
+}
+
+.footer-links a:hover { color: var(--primary-light); }
+
+/* Right block */
+.footer-right {
+  text-align: right;
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.03em;
+}
+
+.footer-by {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.40);
+  margin-top: 0.3rem;
+}
+
+.footer-by strong { color: var(--primary-light); }
+
+/* Tech badges row */
+.footer-tech {
+  width: 100%;
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.footer-tech-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: 100px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.40);
+}
+
+@media (max-width: 768px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-right { text-align: left; }
+  .footer-links { flex-wrap: wrap; gap: 1rem; }
+}

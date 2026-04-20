@@ -1,0 +1,93 @@
+/* ============================================================
+   FEATURES — Dark navy grid of feature tiles
+   ============================================================ */
+
+.features-section {
+  background: var(--dark);
+  padding: 6rem 5vw;
+}
+
+.features-header {
+  max-width: 1280px;
+  margin: 0 auto 3.5rem;
+}
+
+.features-section .section-label { color: var(--primary-light); }
+.features-section .section-label::before { background: var(--primary-light); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--dark-border);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.feature-tile {
+  background: var(--dark-card);
+  padding: 2.2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--normal) var(--ease);
+  cursor: default;
+}
+
+/* Glow on hover */
+.feature-tile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  opacity: 0;
+  transition: opacity var(--normal) var(--ease);
+}
+
+.feature-tile:hover { background: var(--dark-surface); }
+.feature-tile:hover::before { opacity: 1; }
+
+/* Icon bubble */
+.feature-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-subtle);
+  border: 1px solid rgba(74,77,230,0.20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+  transition: background var(--normal);
+}
+
+.feature-tile:hover .feature-icon-wrap {
+  background: rgba(74,77,230,0.18);
+}
+
+.feature-name {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.02em;
+}
+
+.feature-desc {
+  font-size: 0.83rem;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.38);
+}
+
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+}

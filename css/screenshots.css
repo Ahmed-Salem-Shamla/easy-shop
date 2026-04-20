@@ -1,0 +1,185 @@
+/* ============================================================
+   SCREENSHOTS — Real app & admin gallery with tabs
+   ============================================================ */
+
+.screenshots-section {
+  background: var(--light);
+  padding: 6rem 5vw;
+  overflow: hidden;
+}
+
+.screenshots-section .section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Tab navigation */
+.screenshots-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2.5rem 0 2rem;
+  background: var(--white);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  width: fit-content;
+}
+
+.ss-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast);
+}
+
+.ss-tab.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.ss-tab-icon { font-size: 1rem; }
+
+/* Tab panels */
+.ss-panel { display: none; }
+.ss-panel.active { display: block; }
+
+/* Mobile app grid — portrait phones */
+.mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.mobile-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--light-border);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--normal) var(--ease), box-shadow var(--normal) var(--ease);
+  cursor: zoom-in;
+}
+
+.mobile-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-card img {
+  width: 100%;
+  display: block;
+}
+
+.mobile-card-label {
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--light-border);
+}
+
+/* Admin panel grid — landscape screenshots */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--light-border);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--normal) var(--ease), box-shadow var(--normal) var(--ease);
+  cursor: zoom-in;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-card img { width: 100%; display: block; }
+
+.admin-card-label {
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  border-top: 1px solid var(--light-border);
+}
+
+.admin-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 42, 0.92);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--fast);
+}
+
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+@media (max-width: 900px) {
+  .mobile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .mobile-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-grid  { grid-template-columns: 1fr; }
+}

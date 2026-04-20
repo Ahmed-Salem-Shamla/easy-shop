@@ -1,781 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gravity — Premium E-Commerce Platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --ink: #0a0a0f;
-    --cream: #f5f0e8;
-    --gold: #c9a84c;
-    --gold-light: #e8c96d;
-    --accent: #1a1a2e;
-    --muted: #6b6570;
-    --card-bg: #ffffff;
-    --border: rgba(201,168,76,0.18);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* GRAIN TEXTURE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 999;
-    opacity: 0.4;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.4rem 5vw;
-    background: rgba(245,240,232,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .nav-logo span { color: var(--gold); }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 10rem 5vw 6rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-orb {
-    position: absolute;
-    right: -8vw;
-    top: 15%;
-    width: 55vw;
-    height: 55vw;
-    max-width: 700px;
-    max-height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, rgba(201,168,76,0.22), rgba(201,168,76,0.04) 60%, transparent);
-    border: 1px solid rgba(201,168,76,0.12);
-    animation: orb-breathe 8s ease-in-out infinite;
-  }
-
-  .hero-orb::after {
-    content: '';
-    position: absolute;
-    inset: 15%;
-    border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.1);
-  }
-
-  @keyframes orb-breathe {
-    0%, 100% { transform: scale(1) translateY(0); }
-    50% { transform: scale(1.04) translateY(-20px); }
-  }
-
-  .hero-tag {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 0.4rem 1rem;
-    border-radius: 2px;
-    margin-bottom: 2rem;
-    animation: fade-up 0.8s ease both;
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 900;
-    line-height: 1.0;
-    letter-spacing: -0.02em;
-    max-width: 700px;
-    animation: fade-up 0.8s 0.1s ease both;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-sub {
-    margin-top: 2rem;
-    max-width: 480px;
-    font-size: 1.1rem;
-    color: var(--muted);
-    line-height: 1.75;
-    animation: fade-up 0.8s 0.2s ease both;
-  }
-
-  .hero-cta {
-    margin-top: 3rem;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    animation: fade-up 0.8s 0.3s ease both;
-  }
-
-  .btn-primary {
-    background: var(--ink);
-    color: var(--cream);
-    border: none;
-    padding: 1rem 2.5rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.2s;
-    display: inline-block;
-  }
-
-  .btn-primary:hover {
-    background: var(--gold);
-    color: var(--ink);
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid rgba(10,10,15,0.3);
-    padding: 1rem 2.5rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s, transform 0.2s;
-    display: inline-block;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-    transform: translateY(-2px);
-  }
-
-  .hero-stats {
-    margin-top: 5rem;
-    display: flex;
-    gap: 3.5rem;
-    animation: fade-up 0.8s 0.4s ease both;
-  }
-
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: var(--ink);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.3rem;
-  }
-
-  /* SECTION WRAPPER */
-  .section {
-    padding: 7rem 5vw;
-  }
-
-  .section-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    max-width: 600px;
-  }
-
-  .section-title em { font-style: italic; color: var(--gold); }
-
-  .section-body {
-    margin-top: 1.5rem;
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.8;
-    max-width: 550px;
-  }
-
-  /* DIVIDER */
-  .gold-divider {
-    width: 60px;
-    height: 2px;
-    background: var(--gold);
-    margin: 2rem 0;
-  }
-
-  /* WHAT IS GRAVITY */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .overview-visual {
-    position: relative;
-  }
-
-  .phone-mockup {
-    width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
-    display: block;
-    background: var(--ink);
-    border-radius: 36px;
-    padding: 12px;
-    box-shadow: 0 40px 100px rgba(10,10,15,0.25), 0 0 0 1px rgba(201,168,76,0.15);
-    position: relative;
-  }
-
-  .phone-screen {
-    background: linear-gradient(145deg, #1a1a2e, #16213e);
-    border-radius: 28px;
-    padding: 1.5rem;
-    min-height: 520px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .phone-status-bar {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.6rem;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.05em;
-  }
-
-  .phone-header {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-  }
-
-  .phone-sub {
-    color: rgba(255,255,255,0.4);
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .phone-banner {
-    margin: 1.2rem 0;
-    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.06));
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: 12px;
-    padding: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .banner-text { font-size: 0.65rem; color: rgba(255,255,255,0.7); }
-  .banner-badge {
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 0.55rem;
-    font-weight: 700;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    letter-spacing: 0.05em;
-  }
-
-  .phone-section-title {
-    font-size: 0.6rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-
-  .product-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-  }
-
-  .product-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 10px;
-    padding: 0.8rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .product-card::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 40px; height: 40px;
-    background: rgba(201,168,76,0.08);
-    border-radius: 50%;
-    transform: translate(10px,-10px);
-  }
-
-  .product-emoji { font-size: 1.3rem; margin-bottom: 0.5rem; display: block; }
-  .product-name { font-size: 0.58rem; color: rgba(255,255,255,0.7); font-weight: 500; }
-  .product-price { font-size: 0.65rem; color: var(--gold); font-weight: 700; margin-top: 0.3rem; }
-
-  .phone-nav {
-    position: absolute;
-    bottom: 1rem; left: 1.5rem; right: 1.5rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 20px;
-    padding: 0.8rem 1.5rem;
-    display: flex;
-    justify-content: space-around;
-  }
-
-  .nav-icon { font-size: 1.1rem; opacity: 0.4; }
-  .nav-icon.active { opacity: 1; }
-
-  /* FEATURES */
-  .features-section {
-    background: var(--ink);
-    color: var(--cream);
-  }
-
-  .features-section .section-label { color: var(--gold); }
-  .features-section .section-title { color: var(--cream); }
-  .features-section .section-body { color: rgba(245,240,232,0.5); }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 4rem;
-    border: 2px solid rgba(201,168,76,0.15);
-  }
-
-  .feature-tile {
-    padding: 2.5rem;
-    background: var(--ink);
-    border: 1px solid rgba(201,168,76,0.08);
-    transition: background 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .feature-tile::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .feature-tile:hover::after { opacity: 1; }
-
-  .feature-icon {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    display: block;
-  }
-
-  .feature-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--cream);
-    margin-bottom: 0.75rem;
-  }
-
-  .feature-desc {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: rgba(245,240,232,0.45);
-  }
-
-  /* EXPERIENCE */
-  .experience-section {
-    padding: 7rem 5vw;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .experience-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: start;
-    margin-top: 4rem;
-  }
-
-  .exp-list { list-style: none; }
-
-  .exp-item {
-    display: flex;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border);
-    align-items: flex-start;
-  }
-
-  .exp-item:first-child { padding-top: 0; }
-
-  .exp-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.85rem;
-    color: var(--gold);
-    font-weight: 700;
-    min-width: 28px;
-    padding-top: 2px;
-  }
-
-
-  .exp-title {
-    font-weight: 500;
-    font-size: 1rem;
-    margin-bottom: 0.4rem;
-    color: var(--ink);
-  }
-
-  .exp-text {
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* FLOW PANEL */
-  .flow-panel {
-    background: var(--ink);
-    border-radius: 4px;
-    padding: 2rem;
-    color: var(--cream);
-  }
-
-  .flow-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.8rem;
-  }
-
-  .flow-step {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-    align-items: flex-start;
-  }
-
-  .flow-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
-  .flow-dot.dim {
-    background: transparent;
-    border: 1px solid rgba(201,168,76,0.3);
-  }
-
-  .flow-step-text {
-    font-size: 0.85rem;
-    color: rgba(245,240,232,0.7);
-    line-height: 1.6;
-  }
-
-  .flow-step-text strong {
-    color: var(--cream);
-    display: block;
-    font-size: 0.8rem;
-    margin-bottom: 0.2rem;
-    letter-spacing: 0.03em;
-  }
-
-  .flow-connector {
-    width: 1px;
-    height: 16px;
-    background: rgba(201,168,76,0.2);
-    margin-left: 3.5px;
-    margin-bottom: 0;
-  }
-
-  /* TESTIMONIAL STRIP */
-  .trust-strip {
-    background: var(--gold);
-    padding: 1.5rem 5vw;
-    display: flex;
-    gap: 4rem;
-    align-items: center;
-    overflow: hidden;
-  }
-
-  .trust-item {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    white-space: nowrap;
-    color: var(--ink);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .trust-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(10,10,15,0.4); }
-
-  /* STACK SECTION */
-  .stack-section {
-    padding: 6rem 5vw;
-    background: #0a0a0f;
-    color: var(--cream);
-  }
-
-  .stack-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .stack-card {
-    border: 1px solid rgba(201,168,76,0.12);
-    padding: 2rem 1.5rem;
-    border-radius: 2px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-
-  .stack-card:hover { border-color: rgba(201,168,76,0.4); }
-
-  .stack-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
-
-  .stack-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--cream);
-    margin-bottom: 0.5rem;
-  }
-
-  .stack-desc {
-    font-size: 0.75rem;
-    color: rgba(245,240,232,0.35);
-    line-height: 1.6;
-  }
-
-  /* CTA */
-  .cta-section {
-    padding: 9rem 5vw;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 65%);
-  }
-
-  .cta-section .section-label { text-align: center; }
-
-  .cta-section .section-title {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .cta-section .section-body {
-    margin: 1.5rem auto;
-    text-align: center;
-  }
-
-  .cta-btns {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 3rem;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 3rem 5vw;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    border-top: 1px solid rgba(201,168,76,0.12);
-  }
-
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-  }
-
-  .footer-logo span { color: var(--gold); }
-
-  .footer-copy {
-    font-size: 0.75rem;
-    color: rgba(245,240,232,0.3);
-    letter-spacing: 0.05em;
-  }
-
-  .footer-by {
-    font-size: 0.75rem;
-    color: rgba(245,240,232,0.5);
-  }
-
-  .footer-by strong { color: var(--gold); }
-
-  /* ANIMATIONS */
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .overview-grid, .experience-layout { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: 1fr 1fr; }
-    .stack-grid { grid-template-columns: 1fr 1fr; }
-    .phone-mockup { max-width: 260px; }
-    .hero-stats { gap: 2rem; }
-    nav .nav-links { display: none; }
-  }
-
-  @media (max-width: 600px) {
-    .features-grid { grid-template-columns: 1fr; }
-    .stack-grid { grid-template-columns: 1fr 1fr; }
-    .trust-strip { gap: 2rem; }
-    .hero-stats { flex-wrap: wrap; }
-  }
-</style>
+  <!-- =====================================================
+       META & CHARSET
+  ====================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =====================================================
+       SEO — Primary
+  ====================================================== -->
+  <title>Gravity — Premium Full-Stack E-Commerce Platform</title>
+  <meta name="description"
+        content="Gravity is a production-ready, full-stack e-commerce ecosystem — Flutter mobile app, Next.js admin dashboard, and an ASP.NET backend — built for modern businesses." />
+  <meta name="keywords"
+        content="e-commerce platform, Flutter mobile app, Next.js dashboard, ASP.NET backend, online store, Gravity app, Ahmed Salem Shamla" />
+  <meta name="author" content="Ahmed Salem Shamla" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gravity-ecommerce.app/" />
+
+  <!-- =====================================================
+       SEO — Open Graph (Facebook / LinkedIn / WhatsApp)
+  ====================================================== -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://gravity-ecommerce.app/" />
+  <meta property="og:title"       content="Gravity — Premium Full-Stack E-Commerce Platform" />
+  <meta property="og:description" content="A three-part commerce ecosystem: Flutter mobile app, Next.js admin panel, and a robust ASP.NET backend. Production-ready from day one." />
+  <meta property="og:image"       content="https://gravity-ecommerce.app/og-image.png" />
+  <meta property="og:locale"      content="en_US" />
+  <meta property="og:site_name"   content="Gravity" />
+
+  <!-- =====================================================
+       SEO — Twitter Card
+  ====================================================== -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:url"         content="https://gravity-ecommerce.app/" />
+  <meta name="twitter:title"       content="Gravity — Premium E-Commerce Platform" />
+  <meta name="twitter:description" content="Flutter · Next.js · ASP.NET. One platform, three powerful apps." />
+  <meta name="twitter:image"       content="https://gravity-ecommerce.app/og-image.png" />
+
+  <!-- =====================================================
+       SEO — Structured Data (JSON-LD)
+  ====================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Gravity",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Android, iOS, Web",
+    "description": "A full-stack e-commerce ecosystem with a Flutter mobile app, Next.js admin dashboard, and ASP.NET backend.",
+    "author": {
+      "@type": "Person",
+      "name": "Ahmed Salem Shamla"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- =====================================================
+       FAVICON (add your own favicon.ico / favicon.svg)
+  ====================================================== -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon"             href="/favicon.ico" />
+  <meta name="theme-color" content="#c9a84c" />
+
+  <!-- =====================================================
+       FONTS
+  ====================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+  <!-- =====================================================
+       STYLESHEETS — load order matters
+  ====================================================== -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/overview.css" />
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/stack.css" />
+  <link rel="stylesheet" href="css/cta.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">GR<span>A</span>VITY</a>
+<nav aria-label="Main navigation">
+  <a href="#" class="nav-logo" id="nav-logo">GR<span>A</span>VITY</a>
   <ul class="nav-links">
-    <li><a href="#what">Overview</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#stack">Built With</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#what"       id="nav-overview">Overview</a></li>
+    <li><a href="#features"   id="nav-features">Features</a></li>
+    <li><a href="#experience" id="nav-experience">Experience</a></li>
+    <li><a href="#stack"      id="nav-stack">Built With</a></li>
+    <li><a href="#contact"    id="nav-contact">Contact</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-orb"></div>
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-orb" aria-hidden="true"></div>
   <div class="hero-tag">🪐 Full-Stack E-Commerce Platform</div>
-  <h1>Where great<br/>products meet<br/><em>great</em> experiences.</h1>
-  <p class="hero-sub">Gravity is a premium, production-ready e-commerce ecosystem — built from the ground up for modern businesses that want a mobile storefront, real-time management, and a seamless customer journey.</p>
+
+  <h1 id="hero-heading">
+    Where great<br />products meet<br /><em>great</em> experiences.
+  </h1>
+
+  <p class="hero-sub">
+    Gravity is a premium, production-ready e-commerce ecosystem — built from the ground up
+    for modern businesses that want a mobile storefront, real-time management, and a
+    seamless customer journey.
+  </p>
+
   <div class="hero-cta">
-    <a href="#features" class="btn-primary">Explore Features</a>
-    <a href="#contact" class="btn-secondary">Get in Touch</a>
+    <a href="#features" class="btn-primary"   id="hero-cta-features">Explore Features</a>
+    <a href="#contact"  class="btn-secondary" id="hero-cta-contact">Get in Touch</a>
   </div>
-  <div class="hero-stats">
+
+  <div class="hero-stats" aria-label="Platform statistics">
     <div class="stat-item">
       <div class="stat-num">143+</div>
       <div class="stat-label">Functions Built</div>
@@ -795,51 +146,64 @@
   </div>
 </section>
 
-<!-- TRUST STRIP -->
-<div class="trust-strip">
+<div class="trust-strip" aria-label="Key platform highlights">
   <div class="trust-item">🔒 Secure OTP Auth</div>
-  <div class="trust-dot"></div>
+  <div class="trust-dot" aria-hidden="true"></div>
   <div class="trust-item">⚡ Real-Time Updates</div>
-  <div class="trust-dot"></div>
+  <div class="trust-dot" aria-hidden="true"></div>
   <div class="trust-item">📱 Mobile-First</div>
-  <div class="trust-dot"></div>
+  <div class="trust-dot" aria-hidden="true"></div>
   <div class="trust-item">📊 Built-in Analytics</div>
-  <div class="trust-dot"></div>
-  <div class="trust-item">🛡️ Rate-Limited & Hardened</div>
-  <div class="trust-dot"></div>
+  <div class="trust-dot" aria-hidden="true"></div>
+  <div class="trust-item">🛡️ Rate-Limited &amp; Hardened</div>
+  <div class="trust-dot" aria-hidden="true"></div>
   <div class="trust-item">🏆 Production Ready</div>
 </div>
 
-<!-- WHAT IS GRAVITY -->
-<section id="what" class="section" style="max-width:1200px; margin:0 auto;">
+
+<section id="what" class="section" style="max-width:1200px; margin:0 auto;" aria-labelledby="what-heading">
   <div class="overview-grid">
+
+    <!-- Text column -->
     <div class="overview-text reveal">
       <div class="section-label">What is Gravity?</div>
-      <h2 class="section-title">A complete commerce ecosystem in <em>one</em> platform.</h2>
-      <div class="gold-divider"></div>
-      <p class="section-body">Gravity is not just an app — it's a three-part ecosystem. Your customers get a beautiful Flutter mobile app to browse and shop. Your team gets a powerful Next.js dashboard to manage everything. And connecting them is a robust, secure ASP.NET backend that never sleeps.</p>
-      <p class="section-body" style="margin-top:1rem;">Whether you run a small boutique or a growing catalog, Gravity gives you every tool you need — orders, payments, notifications, analytics, and customer management — all in one place.</p>
-      <div style="margin-top:2.5rem; display:flex; gap:2rem; flex-wrap:wrap;">
-        <div>
-          <div style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;">📱</div>
-          <div style="font-size:0.8rem;font-weight:500;margin-top:0.5rem;">Flutter Mobile App</div>
-          <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">For your customers</div>
+      <h2 class="section-title" id="what-heading">
+        A complete commerce ecosystem in <em>one</em> platform.
+      </h2>
+      <div class="gold-divider" aria-hidden="true"></div>
+      <p class="section-body">
+        Gravity is not just an app — it's a three-part ecosystem. Your customers get a
+        beautiful Flutter mobile app to browse and shop. Your team gets a powerful Next.js
+        dashboard to manage everything. And connecting them is a robust, secure ASP.NET
+        backend that never sleeps.
+      </p>
+      <p class="section-body" style="margin-top:1rem;">
+        Whether you run a small boutique or a growing catalog, Gravity gives you every tool
+        you need — orders, payments, notifications, analytics, and customer management —
+        all in one place.
+      </p>
+
+      <div class="overview-platforms">
+        <div class="platform-item">
+          <div class="platform-icon">📱</div>
+          <div class="platform-name">Flutter Mobile App</div>
+          <div class="platform-role">For your customers</div>
         </div>
-        <div>
-          <div style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;">🖥️</div>
-          <div style="font-size:0.8rem;font-weight:500;margin-top:0.5rem;">Next.js Admin Panel</div>
-          <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">For your team</div>
+        <div class="platform-item">
+          <div class="platform-icon">🖥️</div>
+          <div class="platform-name">Next.js Admin Panel</div>
+          <div class="platform-role">For your team</div>
         </div>
-        <div>
-          <div style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;">⚙️</div>
-          <div style="font-size:0.8rem;font-weight:500;margin-top:0.5rem;">ASP.NET Backend</div>
-          <div style="font-size:0.75rem;color:var(--muted);margin-top:0.2rem;">The engine underneath</div>
+        <div class="platform-item">
+          <div class="platform-icon">⚙️</div>
+          <div class="platform-name">ASP.NET Backend</div>
+          <div class="platform-role">The engine underneath</div>
         </div>
       </div>
     </div>
 
-    <!-- PHONE MOCKUP -->
-    <div class="overview-visual reveal">
+    <!-- Phone mockup column -->
+    <div class="overview-visual reveal" aria-hidden="true">
       <div class="phone-mockup">
         <div class="phone-screen">
           <div class="phone-status-bar">
@@ -891,234 +255,298 @@
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- FEATURES -->
-<section id="features" class="section features-section">
+
+<section id="features" class="section features-section" aria-labelledby="features-heading">
   <div style="max-width:1200px; margin:0 auto;">
     <div class="section-label reveal">Core Features</div>
-    <h2 class="section-title reveal">Everything your store <em>needs.</em></h2>
-    <p class="section-body reveal">From the first login to the final delivery, Gravity handles the full customer journey — beautifully.</p>
+    <h2 class="section-title reveal" id="features-heading">
+      Everything your store <em>needs.</em>
+    </h2>
+    <p class="section-body reveal">
+      From the first login to the final delivery, Gravity handles the full customer
+      journey — beautifully.
+    </p>
 
     <div class="features-grid reveal">
       <div class="feature-tile">
         <span class="feature-icon">🔐</span>
         <div class="feature-name">Secure Authentication</div>
-        <div class="feature-desc">Customers sign in with just their phone number via OTP — no passwords to remember. Secure JWT sessions keep them logged in safely.</div>
+        <p class="feature-desc">
+          Customers sign in with just their phone number via OTP — no passwords to
+          remember. Secure JWT sessions keep them logged in safely.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">🛍️</span>
         <div class="feature-name">Full Shopping Experience</div>
-        <div class="feature-desc">Browse by category, search by keyword, save favorites, add to cart, and check out in three simple steps. Infinite scroll keeps discovery effortless.</div>
+        <p class="feature-desc">
+          Browse by category, search by keyword, save favorites, add to cart, and check
+          out in three simple steps. Infinite scroll keeps discovery effortless.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">📋</span>
         <div class="feature-name">Order Management</div>
-        <div class="feature-desc">Customers track every order in real time. Admins update statuses, view details, and manage the full fulfillment lifecycle from the dashboard.</div>
+        <p class="feature-desc">
+          Customers track every order in real time. Admins update statuses, view details,
+          and manage the full fulfillment lifecycle from the dashboard.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">💳</span>
         <div class="feature-name">Payment Tracking</div>
-        <div class="feature-desc">Full cash-on-delivery payment history for both customers and admins. Every transaction is logged, mapped to the order and client.</div>
+        <p class="feature-desc">
+          Full cash-on-delivery payment history for both customers and admins. Every
+          transaction is logged and mapped to the order and client.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">⭐</span>
-        <div class="feature-name">Ratings & Reviews</div>
-        <div class="feature-desc">Customers rate both the delivery service and individual products after each completed order. Reviews are visible on product pages.</div>
+        <div class="feature-name">Ratings &amp; Reviews</div>
+        <p class="feature-desc">
+          Customers rate both the delivery service and individual products after each
+          completed order. Reviews are visible on product pages.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">🔔</span>
         <div class="feature-name">Push Notifications</div>
-        <div class="feature-desc">Real-time Firebase push notifications keep customers informed at every order milestone. Admins trigger them automatically or manually.</div>
+        <p class="feature-desc">
+          Real-time Firebase push notifications keep customers informed at every order
+          milestone. Admins trigger them automatically or manually.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">📊</span>
         <div class="feature-name">Analytics Dashboard</div>
-        <div class="feature-desc">Visual charts for total sales, top-performing products, and user growth. Make data-driven decisions from a clean, comprehensive admin view.</div>
+        <p class="feature-desc">
+          Visual charts for total sales, top-performing products, and user growth. Make
+          data-driven decisions from a clean, comprehensive admin view.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">⚡</span>
         <div class="feature-name">Real-Time Sync</div>
-        <div class="feature-desc">SignalR keeps the admin dashboard updated the moment a new order arrives — no manual refresh needed. Live data, always.</div>
+        <p class="feature-desc">
+          SignalR keeps the admin dashboard updated the moment a new order arrives — no
+          manual refresh needed. Live data, always.
+        </p>
       </div>
       <div class="feature-tile">
         <span class="feature-icon">📝</span>
         <div class="feature-name">Built-in CMS</div>
-        <div class="feature-desc">Edit your Terms of Service, Privacy Policy, FAQ, and Contact Info directly from the dashboard — no code needed.</div>
+        <p class="feature-desc">
+          Edit your Terms of Service, Privacy Policy, FAQ, and Contact Info directly from
+          the dashboard — no code needed.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="experience-section">
+
+<section id="experience" class="experience-section" aria-labelledby="experience-heading">
   <div class="section-label reveal">The Customer Journey</div>
-  <h2 class="section-title reveal">From discovery to <em>delivery.</em></h2>
+  <h2 class="section-title reveal" id="experience-heading">
+    From discovery to <em>delivery.</em>
+  </h2>
+
   <div class="experience-layout">
-    <ul class="exp-list reveal">
+
+    <!-- Customer steps -->
+    <ul class="exp-list reveal" aria-label="Customer journey steps">
       <li class="exp-item">
-        <div class="exp-num">01</div>
+        <div class="exp-num" aria-hidden="true">01</div>
         <div class="exp-content">
           <div class="exp-title">Sign Up Instantly</div>
-          <div class="exp-text">Enter a phone number, receive an OTP, and start shopping in under a minute. No email, no password friction.</div>
+          <div class="exp-text">
+            Enter a phone number, receive an OTP, and start shopping in under a minute.
+            No email, no password friction.
+          </div>
         </div>
       </li>
       <li class="exp-item">
-        <div class="exp-num">02</div>
+        <div class="exp-num" aria-hidden="true">02</div>
         <div class="exp-content">
-          <div class="exp-title">Browse & Discover</div>
-          <div class="exp-text">Explore the full catalog by category or search, save favorites, and see what's on sale, top-rated, or newly arrived.</div>
+          <div class="exp-title">Browse &amp; Discover</div>
+          <div class="exp-text">
+            Explore the full catalog by category or search, save favorites, and see
+            what's on sale, top-rated, or newly arrived.
+          </div>
         </div>
       </li>
       <li class="exp-item">
-        <div class="exp-num">03</div>
+        <div class="exp-num" aria-hidden="true">03</div>
         <div class="exp-content">
-          <div class="exp-title">Add to Cart & Checkout</div>
-          <div class="exp-text">Manage quantities, choose home delivery or store pickup, add notes, and place the order in three guided steps.</div>
+          <div class="exp-title">Add to Cart &amp; Checkout</div>
+          <div class="exp-text">
+            Manage quantities, choose home delivery or store pickup, add notes, and place
+            the order in three guided steps.
+          </div>
         </div>
       </li>
       <li class="exp-item">
-        <div class="exp-num">04</div>
+        <div class="exp-num" aria-hidden="true">04</div>
         <div class="exp-content">
           <div class="exp-title">Track in Real Time</div>
-          <div class="exp-text">Live order status updates and push notifications keep customers in the loop from confirmation to delivery.</div>
+          <div class="exp-text">
+            Live order status updates and push notifications keep customers in the loop
+            from confirmation to delivery.
+          </div>
         </div>
       </li>
       <li class="exp-item">
-        <div class="exp-num">05</div>
+        <div class="exp-num" aria-hidden="true">05</div>
         <div class="exp-content">
-          <div class="exp-title">Rate & Review</div>
-          <div class="exp-text">After delivery, customers share star ratings and written reviews for the service and each product they received.</div>
+          <div class="exp-title">Rate &amp; Review</div>
+          <div class="exp-text">
+            After delivery, customers share star ratings and written reviews for the
+            service and each product they received.
+          </div>
         </div>
       </li>
     </ul>
 
-    <div class="flow-panel reveal">
+    <!-- Admin flow panel -->
+    <div class="flow-panel reveal" aria-label="Admin workflow">
       <div class="flow-title">Admin Flow</div>
 
       <div class="flow-step">
-        <div class="flow-dot"></div>
+        <div class="flow-dot" aria-hidden="true"></div>
         <div class="flow-step-text">
           <strong>Order Arrives</strong>
           Dashboard auto-refreshes via SignalR. New order appears instantly.
         </div>
       </div>
-      <div class="flow-connector"></div>
+      <div class="flow-connector" aria-hidden="true"></div>
 
       <div class="flow-step">
-        <div class="flow-dot"></div>
+        <div class="flow-dot" aria-hidden="true"></div>
         <div class="flow-step-text">
           <strong>Review Details</strong>
           View items, delivery address, notes, and client info.
         </div>
       </div>
-      <div class="flow-connector"></div>
+      <div class="flow-connector" aria-hidden="true"></div>
 
       <div class="flow-step">
-        <div class="flow-dot"></div>
+        <div class="flow-dot" aria-hidden="true"></div>
         <div class="flow-step-text">
           <strong>Update Status</strong>
           Move from Pending → Complete or Canceled. Client gets notified.
         </div>
       </div>
-      <div class="flow-connector"></div>
+      <div class="flow-connector" aria-hidden="true"></div>
 
       <div class="flow-step">
-        <div class="flow-dot"></div>
+        <div class="flow-dot" aria-hidden="true"></div>
         <div class="flow-step-text">
           <strong>Process Payment</strong>
           Log cash payment. Record is linked to order and client history.
         </div>
       </div>
-      <div class="flow-connector"></div>
+      <div class="flow-connector" aria-hidden="true"></div>
 
       <div class="flow-step">
-        <div class="flow-dot dim"></div>
+        <div class="flow-dot dim" aria-hidden="true"></div>
         <div class="flow-step-text">
           <strong>View Analytics</strong>
           Revenue, top products, and growth charts update automatically.
         </div>
       </div>
 
-      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(201,168,76,0.1);">
-        <div style="font-size:0.7rem;color:rgba(245,240,232,0.3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;">Admin Controls</div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Products</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Categories</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Orders</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Clients</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Payments</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Analytics</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Notifications</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">CMS</span>
-          <span style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;padding:0.3rem 0.7rem;border-radius:20px;letter-spacing:0.04em;">Admins</span>
+      <div class="flow-footer">
+        <div class="flow-footer-label">Admin Controls</div>
+        <div class="flow-tags">
+          <span class="flow-tag">Products</span>
+          <span class="flow-tag">Categories</span>
+          <span class="flow-tag">Orders</span>
+          <span class="flow-tag">Clients</span>
+          <span class="flow-tag">Payments</span>
+          <span class="flow-tag">Analytics</span>
+          <span class="flow-tag">Notifications</span>
+          <span class="flow-tag">CMS</span>
+          <span class="flow-tag">Admins</span>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- STACK -->
-<section id="stack" class="stack-section">
+<section id="stack" class="stack-section" aria-labelledby="stack-heading">
   <div style="max-width:1200px; margin:0 auto;">
     <div class="section-label reveal" style="color:var(--gold);">Built With</div>
-    <h2 class="section-title reveal" style="color:var(--cream);">A modern, <em>proven</em> technology stack.</h2>
+    <h2 class="section-title reveal" id="stack-heading" style="color:var(--cream);">
+      A modern, <em>proven</em> technology stack.
+    </h2>
 
     <div class="stack-grid reveal">
       <div class="stack-card">
         <span class="stack-emoji">📱</span>
         <div class="stack-name">Flutter</div>
-        <div class="stack-desc">Cross-platform mobile app for iOS & Android with a pixel-perfect UI and Bloc state management</div>
+        <p class="stack-desc">
+          Cross-platform mobile app for iOS &amp; Android with a pixel-perfect UI and
+          Bloc state management.
+        </p>
       </div>
       <div class="stack-card">
         <span class="stack-emoji">🖥️</span>
         <div class="stack-name">Next.js</div>
-        <div class="stack-desc">Fast, server-rendered admin dashboard with real-time SignalR integration and responsive design</div>
+        <p class="stack-desc">
+          Fast, server-rendered admin dashboard with real-time SignalR integration and
+          responsive design.
+        </p>
       </div>
       <div class="stack-card">
         <span class="stack-emoji">⚙️</span>
         <div class="stack-name">ASP.NET</div>
-        <div class="stack-desc">Robust RESTful API with JWT auth, RBAC, rate limiting, and ownership middleware</div>
+        <p class="stack-desc">
+          Robust RESTful API with JWT auth, RBAC, rate limiting, and ownership
+          middleware.
+        </p>
       </div>
       <div class="stack-card">
         <span class="stack-emoji">🗄️</span>
         <div class="stack-name">SQL Server</div>
-        <div class="stack-desc">Relational database with 16+ normalized tables, soft deletes, and optimized indexes</div>
+        <p class="stack-desc">
+          Relational database with 16+ normalized tables, soft deletes, and optimized
+          indexes.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="contact" class="cta-section">
+
+<section id="contact" class="cta-section" aria-labelledby="cta-heading">
   <div class="section-label reveal">Ready to launch?</div>
-  <h2 class="section-title reveal">Let's build your store with <em>Gravity.</em></h2>
-  <p class="section-body reveal">This is a fully built, production-ready platform. Reach out to discuss how Gravity can power your business.</p>
+  <h2 class="section-title reveal" id="cta-heading">
+    Let's build your store with <em>Gravity.</em>
+  </h2>
+  <p class="section-body reveal">
+    This is a fully built, production-ready platform. Reach out to discuss how Gravity
+    can power your business.
+  </p>
   <div class="cta-btns reveal">
-    <a href="#" class="btn-primary">Contact the Developer</a>
-    <a href="#" class="btn-secondary">View on GitHub</a>
+    <a href="mailto:ahmed@example.com" class="btn-primary"  id="cta-contact-btn">Contact the Developer</a>
+    <a href="https://github.com/"      class="btn-secondary" id="cta-github-btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
   </div>
 </section>
 
-<!-- FOOTER -->
+
 <footer>
   <div class="footer-logo">GR<span>A</span>VITY</div>
   <div class="footer-copy">© 2025 Gravity E-Commerce Platform. All rights reserved.</div>
   <div class="footer-by">Built by <strong>Ahmed Salem Shamla</strong></div>
 </footer>
 
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-</script>
+
+<script src="js/main.js" defer></script>
+
 </body>
 </html>
