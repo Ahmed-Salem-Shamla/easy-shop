@@ -1,0 +1,35 @@
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <a href="#" class="nav-logo" style="direction:ltr;unicode-bidi:isolate">
+    <div class="nav-logo-icon">🛍️</div>
+    Easy Sh<em>o</em>p
+  </a>
+  <ul class="nav-links">
+    <li><a href="#what"        data-i18n="nav_overview">Overview</a></li>
+    <li><a href="#features"    data-i18n="nav_features">Features</a></li>
+    <li><a href="#screenshots" data-i18n="nav_gallery">Gallery</a></li>
+    <li><a href="#experience"  data-i18n="nav_journey">Journey</a></li>
+    <li><a href="#stack"       data-i18n="nav_stack">Stack</a></li>
+    <li><a href="#contact" class="nav-cta" data-i18n="nav_contact">Get in Touch</a></li>
+  </ul>
+  <!-- Language switcher -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn"        data-lang="ar">AR</button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-drawer" id="drawer">
+  <a href="#what"        onclick="closeDrawer()" data-i18n="nav_overview">Overview</a>
+  <a href="#features"    onclick="closeDrawer()" data-i18n="nav_features">Features</a>
+  <a href="#screenshots" onclick="closeDrawer()" data-i18n="nav_gallery">Gallery</a>
+  <a href="#experience"  onclick="closeDrawer()" data-i18n="nav_journey">Journey</a>
+  <a href="#stack"       onclick="closeDrawer()" data-i18n="nav_stack">Stack</a>
+  <a href="#contact"     onclick="closeDrawer()" style="color:var(--indigo-l)" data-i18n="nav_contact">Get in Touch</a>
+  <div class="drawer-lang">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn"        data-lang="ar">AR</button>
+  </div>
+</div>
