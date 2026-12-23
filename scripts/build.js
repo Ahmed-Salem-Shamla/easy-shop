@@ -4,12 +4,14 @@ import { join } from 'node:path';
 
 import { bundleCss } from './bundle-css.js';
 import { checkLocales } from './check-locales.js';
+import { checkScreenshots } from './check-screenshots.js';
 import { OUTPUT, PAGES, ROOT } from './config.js';
 import { renderDocument } from './render-document.js';
 import { renderSitemap } from './render-sitemap.js';
 import { versionFolders } from './version-folders.js';
 
 checkLocales();
+checkScreenshots();
 
 await rm(OUTPUT, { recursive: true, force: true });
 await cp(join(ROOT, 'assets'), join(OUTPUT, 'assets'), { recursive: true });

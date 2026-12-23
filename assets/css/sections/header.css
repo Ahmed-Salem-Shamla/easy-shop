@@ -14,5 +14,12 @@
 
 @media (max-width: 34rem) {
   .site-header__bar { gap: 0.375rem; }
-  .site-header .logo span { display: none; }
+  /* Hidden from view only: screen readers still need the link's name */
+  .site-header .logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

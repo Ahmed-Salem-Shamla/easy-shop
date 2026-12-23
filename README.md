@@ -65,7 +65,7 @@ Templates hold no text: they name a key (`data-i18n="hero.title"`) and `locales/
 | The numbers (143+, 40+...) | `data/stats.js` |
 | Section order | `app/page-markup.js`, and `data/navigation.js` for the menu |
 | A color | `css/tokens.css`, as `light-dark(light value, dark value)` |
-| Add a screenshot | the image in `images/app`, its id in `data/screenshots.js`, its name in both locales |
+| Add a screenshot | the image in `images/app` (720 px wide) and `images/app/small` (360 px wide), its id in `data/screenshots.js`, its name in both locales |
 | Add a feature | its id in `data/features.js`, its title and text in both locales |
 | Page title for search engines | `index.html`, and `meta.*` in both locales |
 

@@ -58,6 +58,7 @@ export function renderDocument(template, page, folders) {
 
   return translateMarkup(result, language)
     .replace(/="assets\/(css|js)\//g, (match, folder) => `="assets/${folders[folder]}/`)
-    .replace(/(src|href)="assets\//g, `$1="${toRoot}assets/`)
+    .replace(/(src|srcset|href)="assets\//g, `$1="${toRoot}assets/`)
+    .replace(/w, assets\//g, `w, ${toRoot}assets/`)
     .replace(/\n\s*(?=\n)/g, '');
 }
