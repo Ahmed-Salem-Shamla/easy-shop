@@ -1,0 +1,7 @@
+.menu-button { display: none; width: 2.75rem; height: 2.75rem; place-items: center; }
+.menu-button[aria-expanded="false"] .menu-button__close,
+.menu-button[aria-expanded="true"] .menu-button__open { display: none; }
+
+@media (max-width: 64rem) {
+  .menu-button { display: grid; }
+}

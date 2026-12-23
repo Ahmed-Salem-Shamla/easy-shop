@@ -1,0 +1,16 @@
+.theme-switch {
+  display: flex;
+  padding: 0.1875rem;
+  border-radius: 2rem;
+  background: var(--ground-tinted);
+}
+.theme-switch button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--ink-soft);
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed="true"] { background: var(--surface); color: var(--brand); }

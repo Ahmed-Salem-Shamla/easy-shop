@@ -1,0 +1,9 @@
+.shot { display: grid; gap: 0.75rem; width: 100%; cursor: zoom-in; }
+.shot img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.shots--dashboard .shot img { border-radius: var(--radius-sm); }
+.shot:hover img { border-color: var(--brand); }
+.shot__caption { font-size: var(--text-sm); font-weight: 600; }

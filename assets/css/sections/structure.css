@@ -1,0 +1,55 @@
+/* System map: two apps on top, the API that serves them, the database below */
+.system-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.node {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.node__tech { margin-block-end: 0.75rem; color: var(--brand); font-weight: 600; }
+[dir="rtl"] .node__tech { text-align: right; }
+.node > p:not(.node__tech) { max-width: 40rem; color: var(--ink-soft); }
+
+.node--api,
+.node--database { grid-column: 1 / -1; }
+
+.node--api {
+  border-color: transparent;
+  background: var(--field);
+  color: var(--on-field);
+}
+.node--api > p:not(.node__tech),
+.node--api .node__tech { color: var(--on-field-soft); }
+
+.node--api .chip { background: var(--field-raised); }
+
+.node--database { justify-self: center; width: min(100%, 44rem); }
+
+/* A labelled vertical line between two nodes */
+.connector {
+  display: grid;
+  grid-template-rows: 1.5rem auto 1.5rem;
+  justify-items: center;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.connector::before,
+.connector::after { content: ""; width: 2px; background: var(--brand); }
+.connector--database { grid-column: 1 / -1; }
+
+@media (max-width: 48rem) {
+  .system-map { grid-template-columns: minmax(0, 1fr); }
+  /* One column: each app is followed by its own link */
+  .connector--app { order: 1; }
+  .node--dashboard { order: 2; }
+  .connector--dashboard { order: 3; }
+  .node--api { order: 4; }
+  .connector--database { order: 5; }
+  .node--database { order: 6; }
+}

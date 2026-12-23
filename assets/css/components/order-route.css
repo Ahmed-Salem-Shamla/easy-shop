@@ -1,0 +1,60 @@
+/* Route: the five stops of the order */
+.route { margin-block-start: clamp(1.5rem, 4vw, 3rem); }
+.route__title { font-size: var(--text-lg); }
+.route__steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  counter-reset: step;
+  margin-block: 1rem;
+}
+.route__step {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--on-field-soft);
+  font-weight: 600;
+  text-align: start;
+}
+.route__step::before {
+  counter-increment: step;
+  content: counter(step);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--on-field-soft);
+  border-radius: 50%;
+  background: var(--field);
+  font-family: var(--font-display);
+}
+.route__step::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.3125rem;
+  inset-inline: 2.75rem 0;
+  height: 2px;
+  background: var(--on-field-line);
+}
+.route__steps li:last-child .route__step::after { display: none; }
+.route__step:hover { color: var(--on-field); }
+.route__step.is-done::before { background: var(--on-field); border-color: var(--on-field); color: var(--field); }
+.route__step.is-done::after { background: var(--on-field); }
+.route__step[aria-current] { color: var(--on-field); }
+.route__step[aria-current]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.route__caption { min-height: 3.5em; max-width: 46rem; font-size: var(--text-lg); line-height: 1.6; }
+
+@media (max-width: 60rem) {
+  .route__step { font-size: var(--text-sm); }
+}
+
+@media (max-width: 40rem) {
+  .route__step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .route__caption { min-height: 6.5em; font-size: var(--text-md); }
+}

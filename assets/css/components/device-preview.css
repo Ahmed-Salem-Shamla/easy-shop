@@ -1,0 +1,48 @@
+/* Devices: the one the order is in stands in front, the others step back */
+.devices {
+  position: relative;
+  padding-block: 1.5rem 2.5rem;
+  padding-inline-start: 14%;
+}
+.device {
+  overflow: hidden;
+  box-shadow: var(--shadow-device);
+  transition: filter var(--ease), transform var(--ease);
+}
+.device:not(.is-active) { filter: brightness(0.78); }
+
+.device--browser { border-radius: 0.875rem; }
+.device--browser.is-active { transform: scale(1.03); }
+
+.device--phone {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 27%;
+  border: 0.375rem solid #0d0a2c;
+  border-radius: 1.5rem;
+  background: #0d0a2c;
+}
+.device--phone img { border-radius: 1.125rem; }
+.device--phone.is-active { transform: translateY(-0.75rem); }
+
+.device--api {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 6%;
+  display: grid;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: #17143f;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.device--api span { color: var(--on-field-soft); }
+.device--api.is-active { background: var(--accent); color: var(--on-accent); transform: scale(1.12); }
+.device--api.is-active span { color: inherit; }
+
+@media (max-width: 40rem) {
+  .device--phone { border-width: 0.25rem; border-radius: 1rem; }
+  .device--phone img { border-radius: 0.75rem; }
+  .device--api { padding: 0.5rem 0.875rem; font-size: 0.8125rem; }
+}

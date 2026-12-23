@@ -1,0 +1,20 @@
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: 1rem;
+}
+.lightbox::backdrop { background: rgb(13 10 44 / 0.94); }
+.lightbox img { width: auto; max-height: 100%; border-radius: var(--radius-sm); min-height: 0; }
+.lightbox__bar { display: flex; align-items: center; gap: 0.75rem; }
+.lightbox__bar p { min-width: 9rem; font-weight: 600; text-align: center; }

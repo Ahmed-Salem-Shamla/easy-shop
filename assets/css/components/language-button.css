@@ -1,0 +1,21 @@
+.language-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.language-button:hover { color: var(--brand); }
+:root:lang(en) .language-button__to-en,
+:root:lang(ar) .language-button__to-ar { display: none; }
+
+@media (max-width: 64rem) {
+  .language-button { margin-inline-start: auto; }
+}
+
+@media (max-width: 34rem) {
+  .language-button .icon { display: none; }
+}

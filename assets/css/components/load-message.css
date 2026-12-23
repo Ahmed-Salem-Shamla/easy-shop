@@ -1,0 +1,10 @@
+/* Appears only if the page has not been rendered after a few seconds */
+.load-message {
+  max-width: 40rem;
+  margin: 20vh auto 0;
+  padding: var(--gutter);
+  opacity: 0;
+  animation: show-load-message 0s 4s forwards;
+}
+
+@keyframes show-load-message { to { opacity: 1; } }

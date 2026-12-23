@@ -1,0 +1,25 @@
+.gallery__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.gallery__arrows { display: flex; gap: 0.5rem; }
+
+/* Runs to the screen edge, and starts in line with the page column */
+.shots {
+  --edge: max(var(--gutter), calc((100vw - 80rem) / 2 + var(--gutter)));
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: 1.5rem var(--edge) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.shots li { flex: none; scroll-snap-align: start; }
+.shots--app li { width: clamp(11rem, 20vw, 15rem); }
+.shots--dashboard li { width: min(82vw, 44rem); }

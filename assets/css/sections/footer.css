@@ -1,0 +1,12 @@
+.site-footer { padding-block: 2rem; font-size: var(--text-sm); }
+.site-footer__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-decoration: none; }
+.site-footer li a:hover { color: var(--ink); text-decoration: underline; }
+.site-footer p { color: var(--ink-soft); }

@@ -1,0 +1,8 @@
+.section { padding-block: var(--section-space); }
+.section--tinted { background: var(--ground-tinted); }
+
+.section__head {
+  max-width: 44rem;
+  margin-block-end: clamp(2rem, 4vw, 3.25rem);
+}
+.section__head p { margin-block-start: 0.75rem; color: var(--ink-soft); }

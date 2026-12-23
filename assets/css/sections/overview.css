@@ -1,0 +1,10 @@
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+}
+.overview__text { display: grid; gap: 1rem; max-width: 42rem; color: var(--ink-soft); }
+
+@media (max-width: 60rem) {
+  .overview { grid-template-columns: minmax(0, 1fr); }
+}

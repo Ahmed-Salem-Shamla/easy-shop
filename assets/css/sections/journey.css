@@ -1,0 +1,44 @@
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+}
+.lane { --marker: var(--brand); --on-marker: var(--ground); }
+.lane--admin { --marker: var(--accent); --on-marker: var(--on-accent); }
+.lane__title { margin-block-end: 1.5rem; }
+.lane__steps { counter-reset: step; }
+
+.lane__steps li {
+  position: relative;
+  counter-increment: step;
+  padding-block-end: 1.75rem;
+  padding-inline-start: 3.5rem;
+}
+.lane__steps li::before {
+  content: counter(step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--marker);
+  color: var(--on-marker);
+  font: 600 var(--text-sm) var(--font-display);
+}
+.lane__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 2.25rem 0;
+  inset-inline-start: calc(1.125rem - 1px);
+  width: 2px;
+  background: var(--marker);
+}
+.lane__steps h4 { padding-block-start: 0.375rem; }
+.lane__steps p { margin-block-start: 0.25rem; color: var(--ink-soft); }
+
+@media (max-width: 48rem) {
+  .lanes { grid-template-columns: minmax(0, 1fr); }
+}

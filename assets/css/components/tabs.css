@@ -1,0 +1,8 @@
+.tabs { display: flex; gap: 1.5rem; }
+.tabs [role="tab"] {
+  min-height: 2.75rem;
+  border-block-end: 3px solid transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.tabs [aria-selected="true"] { border-color: var(--accent); color: var(--ink); }

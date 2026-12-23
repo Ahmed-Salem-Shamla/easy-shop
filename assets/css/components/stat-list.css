@@ -1,0 +1,18 @@
+.stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dt { color: var(--ink-soft); }
+.stats dd {
+  color: var(--brand);
+  font: 700 clamp(2.25rem, 1.5rem + 3vw, 3.75rem) / 1.1 var(--font-display);
+}
+[dir="rtl"] .stats dd { text-align: end; }
+
+@media (max-width: 60rem) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
