@@ -29,8 +29,11 @@ function languageLinkFrom(page) {
   return { language: other.language, href: page.toRoot + other.folder };
 }
 
-/** Turns the development index.html into the finished page of one language. */
-export function renderDocument(template, page) {
+/**
+ * Turns the development index.html into the finished page of one language.
+ * `folders` holds the versioned names of the css and js folders.
+ */
+export function renderDocument(template, page, folders) {
   const { language, direction, toRoot } = page;
   const other = PAGES.find((item) => item !== page);
   const body = pageMarkup({ languageLink: languageLinkFrom(page) });
@@ -54,6 +57,7 @@ export function renderDocument(template, page) {
   replace(/\n\s*<!-- Development page:[\s\S]*<\/div>\n/g, `\n<div id="app" data-prerendered>${body}</div>\n`);
 
   return translateMarkup(result, language)
+    .replace(/="assets\/(css|js)\//g, (match, folder) => `="assets/${folders[folder]}/`)
     .replace(/(src|href)="assets\//g, `$1="${toRoot}assets/`)
     .replace(/\n\s*(?=\n)/g, '');
 }

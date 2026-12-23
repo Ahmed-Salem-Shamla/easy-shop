@@ -7,17 +7,19 @@ import { checkLocales } from './check-locales.js';
 import { OUTPUT, PAGES, ROOT } from './config.js';
 import { renderDocument } from './render-document.js';
 import { renderSitemap } from './render-sitemap.js';
+import { versionFolders } from './version-folders.js';
 
 checkLocales();
 
 await rm(OUTPUT, { recursive: true, force: true });
 await cp(join(ROOT, 'assets'), join(OUTPUT, 'assets'), { recursive: true });
 await bundleCss(join(OUTPUT, 'assets/css'));
+const folders = await versionFolders(join(OUTPUT, 'assets'), ['css', 'js']);
 
 const template = (await readFile(join(ROOT, 'index.html'), 'utf8')).replaceAll('\r\n', '\n');
 for (const page of PAGES) {
   await mkdir(join(OUTPUT, page.folder), { recursive: true });
-  await writeFile(join(OUTPUT, page.folder, 'index.html'), renderDocument(template, page));
+  await writeFile(join(OUTPUT, page.folder, 'index.html'), renderDocument(template, page, folders));
 }
 
 await writeFile(join(OUTPUT, 'sitemap.xml'), renderSitemap());
