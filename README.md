@@ -4,7 +4,7 @@ The presentation site for Easy Shop: a Flutter app, a Next.js dashboard and an A
 Plain HTML, CSS and JavaScript, with no dependencies. A small script writes the finished pages for
 the live site, so search engines and slow connections get complete HTML.
 
-Live: https://ahmed-salem-shamla.github.io/shop-r1-app-site/
+Live: https://ahmed-salem-shamla.github.io/easy-shop/
 
 ## Run it
 
